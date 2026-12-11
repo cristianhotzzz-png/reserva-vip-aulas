@@ -1,0 +1,50 @@
+RESERVA VIP 3.0 PREMIUM — BETA
+================================
+
+1. DEMONSTRAÇÃO SEGURA
+Extraia o ZIP e abra demonstracao.html no Chrome. São dados fictícios, mantidos
+somente na memória da aba. Atualizar a página reinicia a demonstração.
+Não precisa de senha, Supabase ou Render. O link para o DETRAN está desabilitado.
+
+2. AMBIENTE REAL (somente depois da aprovação visual)
+index.html utiliza os RPCs rv2_read e rv2_save e o banco da V2.6, com o mesmo login.
+O esquema existente armazena documentos JSON, então os campos adicionais ficam
+nos registros de alunos e aulas. Não há migração SQL para esta beta.
+Faça backup completo pelo sistema V2.6 antes de qualquer atualização.
+Não use a V2.6 e a V3.0 simultaneamente para editar registros reais: a V2.6 pode
+reescrever registros sem os novos campos (processo, telefone, histórico DETRAN).
+Para testar sem afetar a operação, use demonstracao.html ou um site Render de
+homologação com ?demo=1. Um site separado sem ?demo=1 NÃO isola o banco.
+Para homologar persistência com segurança, use um banco de testes separado,
+configurado com os mesmos RPCs e com dados sintéticos, substituindo config() no HTML.
+
+3. PUBLICAÇÃO (quando aprovado)
+Substitua apenas index.html no repositório cristianhotzzz-png/reserva-vip-aulas.
+Commit changes. No Render, Manual Deploy > Deploy latest commit se necessário.
+URL normal: https://reserva-vip-aulas.onrender.com/
+TV: https://reserva-vip-aulas.onrender.com/?tv=1
+A sessão beta tem chave própria; será necessário entrar novamente.
+
+4. CENTRAL DETRAN — MANUAL ASSISTIDA
+Cadastre número de processo na ficha do aluno.
+As placas confirmadas pelos prints são Gol RHD3B68, BYD VDB6H57.
+Moto não está habilitada na fila até que sua placa seja configurada.
+Prepare aulas individuais pela central ou em lote pela semana selecionada na agenda.
+Copie os dados, abra o portal e faça a inclusão pelo fluxo oficial.
+Registre a confirmação manual somente após conferir o registro oficial.
+Em caso de alteração/cancelamento, a central indica revisão ou remoção pendente.
+Confira a remoção no portal antes de registrar a remoção manual. Reagendamentos
+exigem revisar o registro anterior e preparar uma nova inclusão.
+A quantidade é 1 por registro, evitando supor agrupamentos no portal.
+Não há API, robô, envio automático, consulta oficial automática ou biometria.
+Histórico é operacional, editável por operadores autorizados; não é auditoria oficial.
+A conclusão interna não certifica presença no DETRAN.
+Evite copiar dados pessoais em computadores compartilhados; limpe a área de
+transferência após uso. Não publique backups ou dados de alunos no GitHub.
+
+5. TESTES E LIMITAÇÕES
+Sintaxe JavaScript verificada; teste em Chromium com conteúdo local e DEMO ativo:
+interface inicial, ficha aluno, confirmação/remoção manual, conclusão individual
+ e em lote, modo TV 1440x900 sem rolagem, sem requisições externas observadas.
+Não testado no Supabase real, no Render, no DETRAN ou na TV física.
+Não foi alterado banco ou repositório remoto. Teste em homologação antes de trocar.
